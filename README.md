@@ -26,10 +26,10 @@ The IoT Gym Workout Assistant aims to improve gym monitoring through IoT technol
 
 | Name | Student ID | Contribution |
 |---|---|---|
-| [Member 1] | [Student ID] | [Contribution] |
-| [Member 2] | [Student ID] | [Contribution] |
-| [Member 3] | [Student ID] | [Contribution] |
-| [Member 4] | [Student ID] | [Contribution] |
+| [Kuy Techchhay] | [2024431] | [implement code to the esp32 and telegram bot] |
+| [Hak Sokchamroeun] | [2024502] | [implemet code with techchhay and connect to Grafana ] |
+| [Meachkruy Norac] | [2024395] | [help with wiring the esp32 and doing the presentation] |
+
 
 ## 3. Hardware Components
 
