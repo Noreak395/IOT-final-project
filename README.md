@@ -294,7 +294,11 @@ Possible future improvements include:
 
 **Project Demonstration Video:**
 
-[Insert your demonstration video link here]
+Part1
+[https://youtube.com/shorts/y1hZ666SLuc?si=tBFYnl9WWbziZslA]
+
+Part2
+[https://youtube.com/shorts/DEYzgWc4sBw?si=yx3d2ZollEutwcFM]
 
 The demonstration should show the hardware setup, RFID identification, environmental monitoring, camera-based workout monitoring, dashboard visualization, and Telegram notifications.
 
