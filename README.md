@@ -1,322 +1,609 @@
-# IoT Gym Workout Assistant
+IoT Gym Workout Assistant
 
-An IoT-based gym workout monitoring system that combines RFID access identification, workout monitoring, environmental sensing, and real-time data visualization.
+An IoT-based gym monitoring system that combines RFID user identification, camera-based workout monitoring, environmental sensing, and real-time data visualization.
 
-The system uses ESP32 microcontrollers, an RFID reader, a temperature and humidity sensor, an LCD display, and an ESP32-CAM camera. It integrates Node-RED, InfluxDB, Grafana, and Telegram Bot to support data processing, storage, visualization, and notifications.
+The project uses ESP32 microcontrollers, an RFID reader, a DHT11 sensor, an LCD display, and an ESP32-CAM with an OV2640 camera. It integrates Node-RED, InfluxDB, Grafana, and Telegram Bot to support data processing, storage, visualization, and notifications.
 
----
+1. Project Overview
 
-## 1. Project Overview
+The IoT Gym Workout Assistant aims to improve gym monitoring through IoT technology.
 
-The IoT Gym Workout Assistant is designed to improve gym workout monitoring through IoT technology.
+Main Features
 
-The system provides the following functionalities:
+RFID Identification: Uses an RFID RC522 reader and RFID cards to identify gym users.
 
-- **RFID Access Identification:** Uses an RFID RC522 reader and RFID cards to identify gym users.
-- **Workout Monitoring:** Uses an ESP32-CAM with an OV2640 camera for workout monitoring.
-- **Environmental Monitoring:** Uses a DHT11 sensor to measure temperature and humidity.
-- **LCD Display:** Displays system information using a 16×2 LCD.
-- **Data Processing:** Uses Node-RED to process and integrate system data.
-- **Data Storage:** Uses InfluxDB to store monitoring data.
-- **Data Visualization:** Uses Grafana to display monitoring information through dashboards.
-- **Notifications:** Uses a Telegram Bot to provide system notifications.
+Workout Monitoring: Uses an ESP32-CAM and OV2640 camera for camera-based workout monitoring.
 
-## 2. Group Members
+Exercise Detection: Uses Python, OpenCV, and MediaPipe for workout movement detection.
 
-| Name | Student ID | Contribution |
-|---|---|---|
-| [Member 1] | [Student ID] | [Contribution] |
-| [Member 2] | [Student ID] | [Contribution] |
-| [Member 3] | [Student ID] | [Contribution] |
-| [Member 4] | [Student ID] | [Contribution] |
+Environmental Monitoring: Uses a DHT11 sensor to measure temperature and humidity.
 
-## 3. Hardware Components
+LCD Display: Displays system information through a 16×2 LCD.
 
-| Component | Description |
-|---|---|
-| ESP32 Development Board | Main microcontroller for sensor integration and system control |
-| ESP32-CAM (AI Thinker) | Camera-based workout monitoring |
-| OV2640 Camera Module | Captures images and video for workout monitoring |
-| RFID RC522 Reader | Reads RFID cards for user identification |
-| RFID Card | Used for gym access identification |
-| DHT11 Sensor | Measures temperature and humidity |
-| LCD 16×2 Display | Displays system information |
-| PCF8574T I2C Adapter | Enables I2C communication with the LCD |
+Data Processing: Uses Node-RED for IoT data processing and integration.
 
-## 4. Software and Technologies
+Data Storage: Uses InfluxDB 1.13.2 for time-series data storage.
 
-| Software / Platform | Purpose |
-|---|---|
-| MicroPython | ESP32 programming |
-| Arduino IDE | ESP32-CAM programming |
-| Node-RED | IoT data processing and integration |
-| InfluxDB 1.13.2 | Time-series data storage |
-| Grafana | Data visualization and dashboards |
-| Telegram Bot | Notifications and communication |
-| Thonny IDE | MicroPython development and uploading |
-| GitHub | Source code management and project documentation |
+Data Visualization: Uses Grafana to visualize workout and sensor information.
 
-## 5. System Architecture
+Notifications: Uses a Telegram Bot for system notifications.
 
-The project consists of two main hardware units:
+2. Group Members
 
-**Main ESP32 Unit**
-- RFID RC522 for card identification.
-- DHT11 for temperature and humidity monitoring.
-- LCD 16×2 for displaying system information.
+Name
 
-**ESP32-CAM Unit**
-- AI Thinker ESP32-CAM.
-- OV2640 camera for workout monitoring.
+Student ID
 
-The microcontrollers communicate with the supporting IoT software through Wi-Fi, according to the implemented communication flows.
+Contribution
 
-Node-RED handles data integration, InfluxDB stores monitoring data, Grafana visualizes the information, and Telegram Bot provides notifications.
+[Member 1]
 
-### Block Diagram
+[Student ID]
 
-![System Block Diagram](diagrams/block-diagram.png)
+[Contribution]
 
-## 6. Hardware Wiring and Pin Connections
+[Member 2]
 
-### 6.1 RFID RC522 Reader
+[Student ID]
+
+[Contribution]
+
+[Member 3]
+
+[Student ID]
+
+[Contribution]
+
+[Member 4]
+
+[Student ID]
+
+[Contribution]
+
+3. Hardware Components
+
+Component
+
+Purpose
+
+ESP32 Development Board
+
+Main microcontroller
+
+ESP32-CAM (AI Thinker)
+
+Camera-based workout monitoring
+
+OV2640 Camera Module
+
+Captures video for workout monitoring
+
+RFID RC522 Reader
+
+RFID card identification
+
+RFID Card
+
+User identification
+
+DHT11 Sensor
+
+Temperature and humidity monitoring
+
+LCD 16×2
+
+Displays system information
+
+PCF8574T I2C Adapter
+
+Connects the LCD through I2C
+
+4. Software and Technologies
+
+Software / Technology
+
+Purpose
+
+MicroPython
+
+ESP32 programming
+
+Arduino IDE
+
+ESP32-CAM programming
+
+Python
+
+Workout detection and camera processing
+
+OpenCV
+
+Camera and video processing
+
+MediaPipe
+
+Pose detection and movement tracking
+
+MQTT
+
+Message communication
+
+Node-RED
+
+IoT data processing and integration
+
+InfluxDB 1.13.2
+
+Time-series database
+
+Grafana
+
+Data visualization
+
+Telegram Bot
+
+Notifications
+
+Thonny IDE
+
+MicroPython development
+
+GitHub
+
+Source code management
+
+5. System Architecture
+
+The system consists of two main hardware units.
+
+5.1 Main ESP32 Unit
+
+The main ESP32 Development Board connects to:
+
+RFID RC522 for user identification.
+
+DHT11 for temperature and humidity monitoring.
+
+LCD 16×2 for displaying system information.
+
+5.2 ESP32-CAM Unit
+
+The camera monitoring unit consists of:
+
+AI Thinker ESP32-CAM.
+
+OV2640 camera module.
+
+Camera streaming and workout monitoring software.
+
+5.3 IoT Software Integration
+
+The software platforms support the system's data workflow:
+
+ESP32 devices collect and transmit system information.
+
+Node-RED processes and integrates incoming data.
+
+InfluxDB stores time-series monitoring information.
+
+Grafana displays the available data through dashboards.
+
+Telegram Bot provides notifications.
+
+Block Diagram
+
+
+
+6. Hardware Wiring and Pin Connections
+
+6.1 RFID RC522 Reader
 
 The RFID RC522 communicates with the ESP32 through SPI.
 
-| RC522 Pin | ESP32 GPIO |
-|---|---|
-| SDA / SS | GPIO 27 |
-| SCK | GPIO 18 |
-| MOSI | GPIO 23 |
-| MISO | GPIO 19 |
-| RST | GPIO 33 |
-| VCC | 3.3V |
-| GND | GND |
+RC522 Pin
 
-### 6.2 DHT11 Temperature and Humidity Sensor
+ESP32 GPIO
 
-| DHT11 Pin | ESP32 Connection |
-|---|---|
-| DATA | GPIO 4 |
-| VCC | 3.3V |
-| GND | GND |
+SDA / SS
 
-### 6.3 LCD 16×2 with PCF8574T I2C Adapter
+GPIO 27
 
-| LCD Pin | ESP32 Connection |
-|---|---|
-| SDA | GPIO 21 |
-| SCL | GPIO 22 |
-| VCC | 3.3V or suitable regulated supply |
-| GND | GND |
+SCK
 
-**I2C Configuration:**
-- I2C Address: `0x27`
-- Adapter: PCF8574T
-- SDA: GPIO 21
-- SCL: GPIO 22
+GPIO 18
 
-**Important:** If the LCD backpack uses 5V pull-ups on SDA and SCL, use a bidirectional I2C level shifter to protect the ESP32.
+MOSI
 
-### 6.4 ESP32-CAM
+GPIO 23
 
-| Component | Connection |
-|---|---|
-| Board | AI Thinker ESP32-CAM |
-| Camera | OV2640 |
-| Programming | USB-to-Serial programming interface |
-| Computer Port | COM port (example: COM3) |
+MISO
 
-The OV2640 camera connects directly to the ESP32-CAM through its dedicated camera interface. Its camera pin connections are already integrated into the board.
+GPIO 19
 
-### Wiring Diagram
+RST
 
-![Hardware Wiring Diagram](diagrams/wiring-diagram.png)
+GPIO 33
 
-## 7. ESP32 GPIO Summary
+VCC
 
-| ESP32 GPIO | Connected Component |
-|---|---|
-| GPIO 4 | DHT11 DATA |
-| GPIO 18 | RFID SCK |
-| GPIO 19 | RFID MISO |
-| GPIO 21 | LCD SDA |
-| GPIO 22 | LCD SCL |
-| GPIO 23 | RFID MOSI |
-| GPIO 27 | RFID SDA / SS |
-| GPIO 33 | RFID RST |
+3.3V
 
-### Power Connections
+GND
 
-- **3.3V:** RFID RC522 and DHT11.
-- **GND:** Common ground for connected components.
-- **LCD:** Use a suitable regulated supply according to the adapter requirements.
-- **ESP32-CAM:** Use a suitable 5V power supply.
+GND
 
-## 8. Installation and Setup
+6.2 DHT11 Temperature and Humidity Sensor
 
-### 8.1 Hardware Setup
+DHT11 Pin
 
-1. Connect the ESP32 Development Board to the RFID RC522.
-2. Connect the DHT11 sensor to GPIO 4.
-3. Connect the LCD 16×2 using the PCF8574T I2C adapter.
-4. Connect the OV2640 camera to the ESP32-CAM.
-5. Verify all power and ground connections.
-6. Connect the boards to the computer for programming.
+ESP32 Connection
 
-### 8.2 ESP32 Setup
+DATA
 
-1. Install Thonny IDE.
-2. Configure the ESP32 with MicroPython firmware.
-3. Install or upload the required MicroPython libraries.
-4. Configure the Wi-Fi credentials in the project configuration.
-5. Upload the ESP32 source code.
-6. Run the main program and verify the connected components.
+GPIO 4
 
-### 8.3 ESP32-CAM Setup
+VCC
 
-1. Install Arduino IDE.
-2. Configure the ESP32 board support package.
-3. Select the AI Thinker ESP32-CAM board.
-4. Connect the ESP32-CAM using a compatible USB-to-Serial programming interface.
-5. Upload the camera program.
-6. Configure the Wi-Fi connection if required.
-7. Verify that the camera initializes and the video stream works.
+3.3V
 
-### 8.4 Node-RED Setup
+GND
 
-1. Install and start Node-RED.
-2. Open the Node-RED editor in a web browser.
-3. Import the provided flow JSON file, if included.
-4. Configure the required connections and credentials.
-5. Deploy the flow.
-6. Verify that incoming system data is processed correctly.
+GND
 
-### 8.5 InfluxDB Setup
+6.3 LCD 16×2 with PCF8574T I2C Adapter
 
-1. Install InfluxDB version 1.13.2.
-2. Start the InfluxDB service.
-3. Create the required database.
-4. Configure the database connection in Node-RED.
-5. Verify that monitoring data is being stored.
+LCD Pin
 
-### 8.6 Grafana Setup
+ESP32 Connection
 
-1. Install and start Grafana.
-2. Open the Grafana dashboard.
-3. Add InfluxDB as a data source.
-4. Configure the database connection.
-5. Create or import the project dashboard.
-6. Verify that the monitoring data is displayed correctly.
+SDA
 
-### 8.7 Telegram Bot Setup
+GPIO 21
 
-1. Create a Telegram Bot using BotFather.
-2. Obtain the bot token.
-3. Configure the bot credentials in the project.
-4. Configure the notification workflow.
-5. Test the bot by triggering the implemented notification events.
+SCL
 
-**Security Note:** Do not upload Wi-Fi passwords, Telegram Bot tokens, or other private credentials to GitHub. Use configuration files excluded through `.gitignore` or environment variables.
+GPIO 22
 
-## 9. How to Run the System
+VCC
 
-1. Power on the ESP32 Development Board.
-2. Power on the ESP32-CAM.
-3. Wait for both boards to initialize.
-4. Scan an RFID card using the RC522 reader.
-5. Check the LCD for the corresponding system information.
-6. Verify that the DHT11 provides temperature and humidity readings.
-7. Start the camera-based workout monitoring process.
-8. Start Node-RED and deploy the required flows.
-9. Verify that InfluxDB receives the monitoring data.
-10. Open Grafana to view the available dashboard information.
-11. Check Telegram for system notifications.
+3.3V or suitable regulated supply
 
-## 10. Project Repository Structure
+GND
 
-```text
-IoT-Gym-Workout-Assistant/
-│
-├── README.md
-│
-├── ESP32/
-│   └── main.py
-│
-├── ESP32-CAM/
-│   └── camera.py
-│
-├── Python/
-│   └── workout_detection.py
-│
-├── Node-RED/
-│   └── flows.json
-│
-├── diagrams/
-│   ├── block-diagram.png
-│   └── wiring-diagram.png
-│
-├── images/
-│   └── project-setup.png
-│
-├── presentation/
-│   └── final-presentation.pptx
-│
-└── demo/
-    └── demo-video-link.txt
-```
+GND
 
-The folder structure may be adjusted to match the actual source files included in the repository.
+I2C Configuration:
 
-## 11. Problems and Solutions
+I2C Address: 0x27
 
-| Problem | Solution |
-|---|---|
-| RFID reader communication problems | Checked SPI wiring, GPIO assignments, and power connections |
-| LCD display issues | Checked I2C address, wiring, and display configuration |
-| ESP32-CAM initialization errors | Checked camera configuration, board selection, and camera connection |
-| Wi-Fi connection problems | Checked Wi-Fi credentials and connection status |
-| Node-RED communication errors | Checked MQTT or other configured communication connections |
-| Sensor reading issues | Checked sensor wiring and MicroPython library configuration |
+Adapter: PCF8574T
 
-## 12. Limitations and Future Improvements
+SDA: GPIO 21
+
+SCL: GPIO 22
+
+Important: If the LCD backpack uses 5V pull-ups on SDA and SCL, use a bidirectional I2C level shifter to protect the ESP32.
+
+6.4 ESP32-CAM
+
+Component
+
+Connection
+
+Board
+
+AI Thinker ESP32-CAM
+
+Camera
+
+OV2640
+
+Programming
+
+USB-to-Serial programming interface
+
+Computer Port
+
+COM port (example: COM3)
+
+The OV2640 camera connects directly to the ESP32-CAM through its dedicated camera interface.
+
+Wiring Diagram
+
+
+
+Project Hardware Setup
+
+
+
+7. ESP32 GPIO Summary
+
+GPIO
+
+Connected Component
+
+GPIO 4
+
+DHT11 DATA
+
+GPIO 18
+
+RFID SCK
+
+GPIO 19
+
+RFID MISO
+
+GPIO 21
+
+LCD SDA
+
+GPIO 22
+
+LCD SCL
+
+GPIO 23
+
+RFID MOSI
+
+GPIO 27
+
+RFID SDA / SS
+
+GPIO 33
+
+RFID RST
+
+Power Connections
+
+3.3V: RFID RC522 and DHT11.
+
+GND: Common ground for connected components.
+
+LCD: Use a suitable regulated supply according to the adapter requirements.
+
+ESP32-CAM: Use a suitable 5V power supply.
+
+8. Repository Files
+
+The repository contains the following project files:
+
+File
+
+Description
+
+Camera.ino
+
+ESP32-CAM camera program
+
+camera.py
+
+Python camera processing
+
+camera_check.py
+
+Camera checking script
+
+camera_test.py
+
+Camera testing script
+
+jumping_jack_assistant_updated.py
+
+Jumping Jack Workout Assistant
+
+mqtt_test.py
+
+MQTT communication testing
+
+test.py
+
+Additional testing script
+
+workout_mqtt.py
+
+MQTT-based workout monitoring
+
+Block Diagram.png
+
+System block diagram
+
+Wiring diagram.png
+
+Hardware wiring diagram
+
+Components setup.jpg
+
+Physical hardware setup
+
+9. Installation and Setup
+
+9.1 ESP32 Setup
+
+Install Thonny IDE.
+
+Configure the ESP32 with MicroPython firmware.
+
+Install or upload the required MicroPython libraries.
+
+Configure Wi-Fi credentials where required.
+
+Upload the ESP32 source code.
+
+Run the main program and verify the connected components.
+
+9.2 ESP32-CAM Setup
+
+Install Arduino IDE.
+
+Install the ESP32 board support package.
+
+Select the AI Thinker ESP32-CAM board.
+
+Connect the ESP32-CAM through a compatible USB-to-Serial programming interface.
+
+Upload Camera.ino.
+
+Configure the Wi-Fi connection.
+
+Verify that the camera initializes and the video stream works.
+
+9.3 Python and Workout Detection Setup
+
+Install Python.
+
+Install the required packages for camera processing and pose detection, including OpenCV and MediaPipe.
+
+Connect the computer to the same network as the ESP32-CAM if the camera stream is accessed over Wi-Fi.
+
+Configure the camera stream address in the Python program.
+
+Run the appropriate workout detection script.
+
+Verify that camera input and movement detection work.
+
+9.4 Node-RED Setup
+
+Install and start Node-RED.
+
+Open the Node-RED editor in a web browser.
+
+Configure the required communication nodes and credentials.
+
+Configure the data-processing workflow.
+
+Deploy the flow.
+
+Verify that incoming system data is processed correctly.
+
+9.5 InfluxDB Setup
+
+Install InfluxDB 1.13.2.
+
+Start the InfluxDB service.
+
+Create the required database.
+
+Configure the database connection in Node-RED.
+
+Verify that monitoring data is stored correctly.
+
+9.6 Grafana Setup
+
+Install and start Grafana.
+
+Open the Grafana dashboard.
+
+Add InfluxDB as a data source.
+
+Configure the database connection.
+
+Create the required dashboard panels.
+
+Verify that monitoring data is displayed correctly.
+
+9.7 Telegram Bot Setup
+
+Create a Telegram Bot using BotFather.
+
+Obtain the bot token.
+
+Configure the bot credentials in the project.
+
+Configure the notification workflow.
+
+Test the bot using the implemented commands and notification events.
+
+Security Note: Never publish Wi-Fi passwords, Telegram Bot tokens, or other private credentials in a public GitHub repository. Use a private configuration file or environment variables.
+
+10. How to Run the System
+
+Connect and power on the ESP32 Development Board.
+
+Power on the ESP32-CAM.
+
+Wait for both devices to initialize.
+
+Scan an RFID card using the RC522 reader.
+
+Check the LCD for system information.
+
+Verify the DHT11 temperature and humidity readings.
+
+Start the ESP32-CAM video stream.
+
+Run the Python workout monitoring program where required.
+
+Start Node-RED and deploy the configured workflow.
+
+Verify that InfluxDB receives the monitoring data.
+
+Open Grafana to view the available dashboard.
+
+Check Telegram for notifications.
+
+11. Problems and Solutions
+
+Problem
+
+Solution
+
+RFID reader communication issues
+
+Checked SPI wiring, GPIO assignments, and power connections
+
+LCD display problems
+
+Checked I2C address, wiring, and display configuration
+
+ESP32-CAM initialization errors
+
+Checked camera configuration, board selection, and camera connection
+
+Wi-Fi connection problems
+
+Checked Wi-Fi credentials and network connection
+
+Camera stream problems
+
+Checked camera stream address and network connectivity
+
+MQTT communication errors
+
+Checked broker address and MQTT configuration
+
+Sensor reading issues
+
+Checked sensor wiring and library configuration
+
+12. Limitations and Future Improvements
 
 Possible future improvements include:
 
-- Adding more sensors for detailed workout monitoring.
-- Improving workout repetition detection accuracy.
-- Adding individual user workout history.
-- Improving the Grafana dashboard.
-- Implementing additional gym management features.
-- Improving system reliability and communication between devices.
+Improving workout repetition detection accuracy.
 
-## 13. Demonstration
+Adding more exercise detection features.
 
-**Project Demonstration Video:**
+Keeping individual workout histories.
 
-Part1
-[https://youtube.com/shorts/y1hZ666SLuc?si=tBFYnl9WWbziZslA]
+Improving the Grafana dashboard.
 
-Part2
-[https://youtube.com/shorts/DEYzgWc4sBw?si=yx3d2ZollEutwcFM]
+Adding more environmental sensors.
 
-The demonstration should show the hardware setup, RFID identification, environmental monitoring, camera-based workout monitoring, dashboard visualization, and Telegram notifications.
+Improving communication reliability between devices.
 
-## 14. References
+Expanding gym user management features.
 
-- [MicroPython Documentation](https://docs.micropython.org/)
-- [ESP32 Documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/)
-- [Node-RED Documentation](https://nodered.org/docs/)
-- [InfluxDB Documentation](https://docs.influxdata.com/)
-- [Grafana Documentation](https://grafana.com/docs/)
-- [Arduino Documentation](https://docs.arduino.cc/)
+13. Demonstration Videos
 
----
+The following videos demonstrate the project:
 
-**Project:** IoT Gym Workout Assistant
+Part 1: https://youtube.com/shorts/y1hZ666SLuc
 
-**Course:** Introduction to Internet of Things (IoT)
+Part 2: https://youtube.com/shorts/DEYzgWc4sBw
 
-**Repository:** [Insert GitHub Repository URL]
+14. Presentation
 
-**Academic Institution:** American University of Phnom Penh
+The repository includes the project presentation files:
+
+IoT Gym Workout Assistant.pptx
